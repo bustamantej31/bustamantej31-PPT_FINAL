@@ -24,10 +24,10 @@
 
     <!-- Header Overlay (visible on all slides except title) -->
     <div class="presentation-header">
-        <div class="header-logos-container">
-            <img src="ucv.logo-Photoroom.png" alt="Escudo UCV" class="header-logo-shield">
-            <span class="header-logo-text-string">UNIVERSIDAD CÉSAR VALLEJO</span>
-        </div>
+            <div class="header-logos-container">
+                <img src="ucv.logo-Photoroom.png" alt="Escudo UCV" class="header-logo-shield">
+                <span class="header-logo-text-string">Programa de Investigación Formativa</span>
+            </div>
         <div class="header-meta">
             <span>INGENIERÍA DE SISTEMAS</span><br>
             <span style="font-size:0.65rem; font-weight:500; opacity:0.8;">PROYECTO DE INVESTIGACIÓN</span>
@@ -37,15 +37,17 @@
     <!-- Footer Overlay -->
     <div class="presentation-footer">
         <div class="footer-nav">Diapositiva 1 de 13</div>
-        <div style="font-size: 0.62rem; color: #FFFFFF; opacity: 0.8; font-weight: 600;">Tarapoto, 2026</div>
+        <div class="footer-center">Tarapoto, 2026</div>
+        <div class="footer-space"></div>
     </div>
+
 
     <!-- Reveal.js Main Container -->
     <div class="reveal">
         <div class="slides">
 
             <!-- SLIDE 1: PORTADA -->
-            <section class="slide-scroll">
+            <section class="slide-scroll" data-background-image="assets/image1.png">
                 <div class="title-slide-layout">
                     <div class="title-main">
                         <div class="title-logo-container" style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
@@ -55,7 +57,7 @@
                             </div>
                         </div>
                         <div class="title-subtitle">PROYECTO DE INVESTIGACIÓN</div>
-                        <h1>Gestión automatizada de riesgos de seguridad de información basada en ISO/IEC 27005 para continuidad operativa en instituto de Tarapoto, 2026</h1>
+                        <h1>Gestión automatizada de riesgos de seguridad de información basada en ISO/IEC 27005 para continuidad operativa en institutos de Tarapoto, 2026</h1>
                     </div>
                     <div class="title-meta-card">
                         <div class="meta-item">
@@ -78,7 +80,7 @@
             </section>
 
             <!-- SLIDE 2: EL PROBLEMA -->
-            <section class="slide-scroll" data-background-image="FONDO.png" data-state="problema-bg">
+            <section class="slide-scroll" data-background-image="assets/fondo.png" data-state="problema-bg">
                 <div class="glass-container">
                     <h2><i class="fa-solid fa-circle-exclamation text-accent" style="color:var(--accent-color);"></i> Realidad Problemática</h2>
                     <p style="margin-top: 25px;">
@@ -94,102 +96,52 @@
             </section>
 
             <!-- SLIDE 3: PROBLEMAS, OBJETIVOS E HIPÓTESIS -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
-                <div class="glass-container" style="max-width: 95%;">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
+                <div class="glass-container">
                     <h2>Problemas, Objetivos e Hipótesis</h2>
                     
                     <div class="grid-slide-layout">
-                        <!-- Left Column: Generals -->
-                        <div style="display: flex; flex-direction: column; gap: 15px;">
-                            <div class="card-general">
+                        <!-- Left Column: Clickable Generals -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="card-general card-tab active" data-panel="specific-problems">
                                 <h3><i class="fa-solid fa-circle-question" style="color: var(--accent-color);"></i> Problema General</h3>
                                 <p>¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la continuidad operativa en un instituto de Tarapoto, 2026?</p>
                             </div>
-                            <div class="card-general" style="border-top-color: var(--secondary-color);">
+                            <div class="card-general card-tab" data-panel="specific-objectives">
                                 <h3><i class="fa-solid fa-bullseye" style="color: var(--secondary-color);"></i> Objetivo General</h3>
                                 <p>Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la continuidad operativa de un instituto en la ciudad de Tarapoto durante el año 2026.</p>
                             </div>
-                            <div class="card-general" style="border-top-color: var(--accent-yellow);">
+                            <div class="card-general" style="border-top-color: var(--accent-yellow);" data-panel="">
                                 <h3><i class="fa-solid fa-lightbulb" style="color: var(--accent-yellow);"></i> Hipótesis General</h3>
                                 <p>La gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide de manera positiva en la continuidad operativa de un instituto de Tarapoto durante el año 2026.</p>
                             </div>
                         </div>
 
-                        <!-- Right Column: Specifics Accordion -->
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.85rem; color: var(--primary-color); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
-                                <i class="fa-solid fa-network-wired"></i> Relación Específica por Dimensiones (Clic para ver)
+                        <!-- Right Column: Specific List -->
+                        <div class="specific-panel">
+                            <div class="specific-list-scroll" id="specific-list-scroll">
+                                <div class="specific-list-panel active" id="specific-problems">
+                                    <div class="specific-card"><strong>P1.</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la disponibilidad de los servicios críticos de un instituto de Tarapoto, 2026?</div>
+                                    <div class="specific-card"><strong>P2.</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en el tiempo de respuesta ante incidentes de un instituto de Tarapoto, 2026?</div>
+                                    <div class="specific-card"><strong>P3.</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la capacidad de recuperación de procesos de un instituto de Tarapoto, 2026?</div>
+                                    <div class="specific-card"><strong>P4.</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la resiliencia tecnológica de un instituto de Tarapoto, 2026?</div>
+                                    <div class="specific-card"><strong>P5.</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la capacidad de recuperación de procesos críticos de un instituto de Tarapoto, 2026?</div>
+                                </div>
+                                <div class="specific-list-panel" id="specific-objectives">
+                                    <div class="specific-card"><strong>O1.</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la disponibilidad de los servicios críticos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
+                                    <div class="specific-card"><strong>O2.</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de respuesta de incidentes de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
+                                    <div class="specific-card"><strong>O3.</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de recuperación de procesos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
+                                    <div class="specific-card"><strong>O4.</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la resiliencia tecnológica de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
+                                    <div class="specific-card"><strong>O5.</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de recuperación de procesos críticos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
+                                </div>
                             </div>
-                            <div class="specifics-accordion">
-                                
-                                <!-- Item 1 -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <span>D1: Disponibilidad de Servicios Críticos</span>
-                                        <i class="fa-solid fa-chevron-down"></i>
-                                    </div>
-                                    <div class="accordion-content">
-                                        <div style="margin-bottom: 8px;"><strong>P. Específico 1:</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la disponibilidad de los servicios críticos de un instituto de Tarapoto, 2026?</div>
-                                        <div><strong>Obj. Específico 1:</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la disponibilidad de los servicios críticos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
-                                    </div>
-                                </div>
-
-                                <!-- Item 2 -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <span>D2: Tiempo de Respuesta ante Incidentes</span>
-                                        <i class="fa-solid fa-chevron-down"></i>
-                                    </div>
-                                    <div class="accordion-content">
-                                        <div style="margin-bottom: 8px;"><strong>P. Específico 2:</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en el tiempo de respuesta ante incidentes de un instituto de Tarapoto, 2026?</div>
-                                        <div><strong>Obj. Específico 2:</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de respuesta de incidentes de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
-                                    </div>
-                                </div>
-
-                                <!-- Item 3 -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <span>D3: Capacidad de Recuperación de Procesos</span>
-                                        <i class="fa-solid fa-chevron-down"></i>
-                                    </div>
-                                    <div class="accordion-content">
-                                        <div style="margin-bottom: 8px;"><strong>P. Específico 3:</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la capacidad de recuperación de procesos de un instituto de Tarapoto, 2026?</div>
-                                        <div><strong>Obj. Específico 3:</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de recuperación de procesos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
-                                    </div>
-                                </div>
-
-                                <!-- Item 4 -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <span>D4: Resiliencia Tecnológica</span>
-                                        <i class="fa-solid fa-chevron-down"></i>
-                                    </div>
-                                    <div class="accordion-content">
-                                        <div style="margin-bottom: 8px;"><strong>P. Específico 4:</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la resiliencia tecnológica de un instituto de Tarapoto, 2026?</div>
-                                        <div><strong>Obj. Específico 4:</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la resiliencia tecnológica de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
-                                    </div>
-                                </div>
-
-                                <!-- Item 5 -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <span>D5: Capacidad de Recuperación de Procesos Críticos</span>
-                                        <i class="fa-solid fa-chevron-down"></i>
-                                    </div>
-                                    <div class="accordion-content">
-                                        <div style="margin-bottom: 8px;"><strong>P. Específico 5:</strong> ¿De qué manera la gestión automatizada de riesgos de seguridad de la información basada en ISO/IEC 27005 incide en la capacidad de recuperación de procesos críticos de un instituto de Tarapoto, 2026?</div>
-                                        <div><strong>Obj. Específico 5:</strong> Determinar la influencia de la gestión automatizada de riesgos de seguridad de la información basada en la norma ISO/IEC 27005 en la capacidad de recuperación de procesos críticos de un instituto en la ciudad de Tarapoto durante el año 2026.</div>
-                                    </div>
-                                </div>
-
-                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- SLIDE 4: ANTECEDENTES Y MARCO TEÓRICO -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
                 <div class="glass-container">
                     <h2>Bases Teóricas y Antecedentes</h2>
                     <p style="font-size: 0.8rem !important; margin-bottom: 20px !important; color:#64748B;">Estudios científicos recientes que respaldan la viabilidad y el rigor metodológico de este proyecto.</p>
@@ -261,7 +213,7 @@
             </section>
 
             <!-- SLIDE 5: METODOLOGÍA (DISEÑO Y TIPO) -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
                 <div class="glass-container">
                     <h2>Metodología de Investigación</h2>
                     
@@ -296,7 +248,7 @@
                             <!-- Node 4: Alcance -->
                             <div class="interactive-node node-alcance" data-node="alcance">
                                 <span class="node-title">Alcance</span>
-                                <span class="node-value">Descriptivo</span>
+                                <span class="node-value">Censal</span>
                             </div>
                         </div>
 
@@ -313,8 +265,8 @@
             </section>
 
             <!-- SLIDE 6-9: OPERACIONALIZACIÓN DE VARIABLES -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
-                <div class="glass-container" style="max-width: 96%;">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
+                <div class="glass-container">
                     <h2>Operacionalización de Variables</h2>
                     
                     <div class="op-panel">
@@ -336,6 +288,7 @@
                                     <div><strong>Def. Operacional:</strong> Se medirá a través del grado de aplicación automatizada de las etapas del proceso de gestión mediante el software propuesto.</div>
                                 </div>
                                 <div class="op-dimensions-title">Dimensiones de la Variable</div>
+                                <div class="dimensions-scroll">
                                 <button class="dimension-button active" data-var="independiente" data-dim="contexto">
                                     <span>1. Establecimiento del contexto</span>
                                     <i class="fa-solid fa-chevron-right"></i>
@@ -360,6 +313,7 @@
                                     <span>6. Monitoreo y revisión</span>
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </button>
+                                </div>
                             </div>
                             
                             <div class="op-details-panel">
@@ -381,6 +335,7 @@
                                     <div><strong>Def. Operacional:</strong> Se medirá mediante la evaluación de las dimensiones de la continuidad operativa antes y después de la implementación del sistema.</div>
                                 </div>
                                 <div class="op-dimensions-title">Dimensiones de la Variable</div>
+                                <div class="dimensions-scroll">
                                 <button class="dimension-button" data-var="dependiente" data-dim="disponibilidad">
                                     <span>1. Disponibilidad de servicios críticos</span>
                                     <i class="fa-solid fa-chevron-right"></i>
@@ -401,6 +356,7 @@
                                     <span>5. Preparación organizacional</span>
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </button>
+                                </div>
                             </div>
                             
                             <div class="op-details-panel">
@@ -418,7 +374,7 @@
             </section>
 
             <!-- SLIDE 10: METODOLOGÍA - POBLACIÓN, MUESTRA Y TÉCNICAS -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
                 <div class="glass-container">
                     <h2>Población, Muestra y Técnicas de Datos</h2>
                     
@@ -480,107 +436,48 @@
             </section>
 
             <!-- SLIDE 11: RECURSOS Y FINANCIAMIENTO -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
-                <div class="glass-container">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
+                <div class="glass-container" style="max-width: 93%;">
                     <h2>Aspectos Administrativos: Presupuesto</h2>
                     
-                    <div class="budget-layout">
-                        <!-- Left side: Summary -->
-                        <div class="budget-summary">
-                            <div class="stat-box">
-                                <div class="stat-label">Costo Total del Proyecto</div>
-                                <div class="stat-value">S/. 6,256.60</div>
-                            </div>
-                            
-                            <!-- Side-by-side comparison tables (Monetarios vs No Monetarios) -->
-                            <div class="budget-table-comparison">
-                                <div class="budget-table-box">
-                                    <h4>Recursos No Monetarios</h4>
-                                    <div class="budget-table-rows">
-                                        <div class="budget-table-row"><span>Recursos Humanos</span><span>S/. 800.00</span></div>
-                                        <div class="budget-table-row"><span>Servicios de Terceros</span><span>S/. 480.60</span></div>
-                                        <div class="budget-table-row"><span>Equipos</span><span>S/. 3,000.00</span></div>
-                                        <div class="budget-table-row"><span>Pasajes y Viáticos</span><span>S/. 50.00</span></div>
-                                        <div class="budget-table-row"><span>Materiales e Insumos</span><span>S/. 50.00</span></div>
-                                        <div class="budget-table-row"><strong>Subtotal</strong><strong>S/. 4,380.60</strong></div>
-                                    </div>
+                    <div class="budget-layout-full">
+                        
+                        <div class="budget-wrapper">
+                            <!-- Tabla No Monetarios -->
+                            <div class="budget-table-card">
+                                <div class="budget-table-header">
+                                    <div>Recursos</div>
+                                    <div>Monto</div>
+                                    <div>Entidad financiadora</div>
                                 </div>
-                                <div class="budget-table-box">
-                                    <h4>Recursos Monetarios</h4>
-                                    <div class="budget-table-rows">
-                                        <div class="budget-table-row"><span>Recursos Humanos</span><span>S/. 1,000.00</span></div>
-                                        <div class="budget-table-row"><span>Servicios de Terceros</span><span>S/. 360.00</span></div>
-                                        <div class="budget-table-row"><span>Equipos</span><span>S/. 200.00</span></div>
-                                        <div class="budget-table-row"><span>Pasajes y Viáticos</span><span>S/. 80.00</span></div>
-                                        <div class="budget-table-row"><span>Materiales e Insumos</span><span>S/. 236.00</span></div>
-                                        <div class="budget-table-row"><strong>Subtotal</strong><strong>S/. 1,876.00</strong></div>
-                                    </div>
-                                </div>
+                                <div class="budget-section-label">No monetarios</div>
+                                <div class="budget-row"><span>Recursos humanos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Servicios de terceros</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Equipos y bienes duraderos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Pasajes y viáticos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Materiales e insumos</span><span></span><span></span></div>
+                                <div class="budget-row budget-row-total"><strong>Subtotal</strong><strong>S/. 5,400.00</strong><strong>Recursos propios</strong></div>
+
+                                <div class="budget-section-label">Monetarios</div>
+                                <div class="budget-row"><span>Recursos humanos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Servicios de terceros</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Equipos y bienes duraderos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Pasajes y viáticos</span><span></span><span></span></div>
+                                <div class="budget-row"><span>Materiales e insumos</span><span></span><span></span></div>
+                                <div class="budget-row budget-row-total"><strong>Subtotal</strong><strong>S/. 2,063.00</strong><strong>Recursos propios</strong></div>
                             </div>
                         </div>
 
-                        <!-- Right side: Graphical Breakdown -->
-                        <div class="budget-breakdown-card">
-                            <h3>Distribución Global de Recursos</h3>
-                            <div class="chart-bar-container">
-                                
-                                <!-- RRHH -->
-                                <div class="chart-bar-item">
-                                    <div class="chart-bar-label-row">
-                                        <span class="chart-bar-label">Recursos Humanos (RH)</span>
-                                        <span class="chart-bar-value">S/. 1,800.00 (29%)</span>
-                                    </div>
-                                    <div class="chart-bar-track">
-                                        <div class="chart-bar-fill" data-width="29%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Equipos -->
-                                <div class="chart-bar-item">
-                                    <div class="chart-bar-label-row">
-                                        <span class="chart-bar-label">Equipos y Bienes Duraderos (EBD)</span>
-                                        <span class="chart-bar-value">S/. 3,200.00 (51%)</span>
-                                    </div>
-                                    <div class="chart-bar-track">
-                                        <div class="chart-bar-fill" data-width="51%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Terceros -->
-                                <div class="chart-bar-item">
-                                    <div class="chart-bar-label-row">
-                                        <span class="chart-bar-label">Servicios de Terceros (ST)</span>
-                                        <span class="chart-bar-value">S/. 840.60 (13%)</span>
-                                    </div>
-                                    <div class="chart-bar-track">
-                                        <div class="chart-bar-fill" data-width="13%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Materiales -->
-                                <div class="chart-bar-item">
-                                    <div class="chart-bar-label-row">
-                                        <span class="chart-bar-label">Materiales, Insumos y Viáticos (MI/PV)</span>
-                                        <span class="chart-bar-value">S/. 416.00 (7%)</span>
-                                    </div>
-                                    <div class="chart-bar-track">
-                                        <div class="chart-bar-fill" data-width="7%"></div>
-                                    </div>
-                                </div>
-
-                            </div>
-                            
-                            <div style="font-size: 0.72rem; color:#64748B; line-height: 1.4; margin-top: 25px; border-top: 1px solid #F1F5F9; padding-top: 15px;">
-                                <strong>Financiamiento:</strong> Autofinanciado con Recursos Propios por los investigadores, valorizando infraestructura preexistente (recursos no monetarios).
-                            </div>
+                        <div class="budget-footer-note">
+                            <strong>Costo Total del Proyecto: S/. 7,463.00 &nbsp;|&nbsp; Financiamiento:</strong> Autofinanciado con Recursos Propios por los investigadores, valorizando infraestructura preexistente (recursos no monetarios).
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- SLIDE 12: CRONOGRAMA -->
-            <section data-background-image="assets/image3.png" class="slide-scroll">
-                <div class="glass-container" style="max-width: 96%; padding: 25px 30px;">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
+                <div class="glass-container">
                     <h2>Cronograma de Ejecución</h2>
                     
                     <div class="gantt-container">
@@ -786,7 +683,7 @@
             </section>
 
             <!-- SLIDE 13: CIERRE / GRACIAS -->
-            <section class="slide-scroll">
+            <section class="slide-scroll" data-background-color="#041226" data-background-image="ucv.logo-Photoroom.png" data-background-position="right 14% center" data-background-repeat="no-repeat" data-background-size="120px 120px">
                 <div style="text-align: center; margin-top: 4%;">
                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px;">
                         <img src="ucv.logo-Photoroom.png" alt="Escudo UCV" style="height: 110px; object-fit: contain;">
@@ -828,60 +725,23 @@
             <button class="modal-close-btn" id="btn-modal-close" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
             <div class="modal-header">
                 <h3><i class="fa-solid fa-file-shield text-accent"></i> Lista de Verificación Institucional</h3>
-                <p style="font-size:0.78rem !important; color:#64748B; margin-top: -10px; margin-bottom: 20px;">Los 5 ítems críticos utilizados en el instrumento de recolección de datos para cada variable bajo estudio.</p>
+                <p style="font-size:0.78rem !important; color:#64748B; margin-top: -10px; margin-bottom: 20px;">Instrumento aplicado para la recolección de datos de la variable: Continuidad operativa.</p>
             </div>
-            <div class="modal-split-grid">
-                <!-- Variable 1 Card -->
+            <div class="modal-split-grid" style="grid-template-columns: 1fr;">
                 <div class="modal-col-card">
-                    <h4>Variable 1: Gestión de Riesgos (ISO 27005)</h4>
+                    <h4>Lista de verificación institucional para la variable: Continuidad operativa</h4>
                     <div class="modal-items-list">
-                        <div class="modal-item-row">
-                            <span class="num">1.</span>
-                            <span>Se cuenta con un inventario de activos de información críticos estructurado y clasificado según confidencialidad, integridad y disponibilidad.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">2.</span>
-                            <span>Se han identificado, registrado y clasificado sistemáticamente las amenazas y vulnerabilidades que afectan la infraestructura TI del instituto.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">3.</span>
-                            <span>El sistema realiza de forma automatizada la estimación de riesgos multiplicando probabilidad de ocurrencia e impacto de incidentes.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">4.</span>
-                            <span>Existe una matriz de priorización automatizada para identificar riesgos no aceptables que requieren tratamiento correctivo inmediato.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">5.</span>
-                            <span>Se definen, aplican y monitorean controles de seguridad basados en la norma ISO 27002 para mitigar el riesgo residual de forma continua.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Variable 2 Card -->
-                <div class="modal-col-card">
-                    <h4>Variable 2: Continuidad Operativa</h4>
-                    <div class="modal-items-list">
-                        <div class="modal-item-row">
-                            <span class="num">1.</span>
-                            <span>Se garantiza la disponibilidad del servicio y tiempo de actividad (uptime) en los sistemas críticos (Académico, Tesorería y Admisión).</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">2.</span>
-                            <span>Se cuenta con procedimientos documentados y tiempos mínimos de respuesta ante incidentes de seguridad digital detectados.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">3.</span>
-                            <span>Se ejecutan, auditan y verifican periódicamente respaldos de información (backups) y procesos de restauración ante pérdida de datos.</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">4.</span>
-                            <span>La infraestructura tecnológica dispone de mecanismos de redundancia activos (en conectividad, servidores y energía eléctrica).</span>
-                        </div>
-                        <div class="modal-item-row">
-                            <span class="num">5.</span>
-                            <span>Se dispone de planes estructurados de continuidad operativa y recuperación ante desastres (DRP) conocidos por el personal clave.</span>
-                        </div>
+                        <div class="modal-item-row"><span class="num">1.</span><span>Los sistemas de información críticos se encuentran disponibles cuando son requeridos.</span></div>
+                        <div class="modal-item-row"><span class="num">2.</span><span>La información institucional es accesible para los usuarios autorizados.</span></div>
+                        <div class="modal-item-row"><span class="num">3.</span><span>Los incidentes de seguridad que afectan la operación institucional son detectados oportunamente.</span></div>
+                        <div class="modal-item-row"><span class="num">4.</span><span>Existen procedimientos definidos para la atención de incidentes que afectan los sistemas de información.</span></div>
+                        <div class="modal-item-row"><span class="num">5.</span><span>Los sistemas críticos pueden ser recuperados dentro de tiempos aceptables ante incidentes operativos.</span></div>
+                        <div class="modal-item-row"><span class="num">6.</span><span>La información puede ser restaurada mediante respaldos confiables.</span></div>
+                        <div class="modal-item-row"><span class="num">7.</span><span>La infraestructura cuenta con mecanismos de redundancia.</span></div>
+                        <div class="modal-item-row"><span class="num">8.</span><span>La infraestructura tecnológica cuenta con medidas de protección frente a fallas y accesos no autorizados.</span></div>
+                        <div class="modal-item-row"><span class="num">9.</span><span>El instituto cuenta con planes de continuidad operativa documentados.</span></div>
+                        <div class="modal-item-row"><span class="num">10.</span><span>El personal conoce los procedimientos y responsabilidades ante incidentes que afecten la continuidad operativa.</span></div>
+                        <div class="modal-item-row"><span class="num">11.</span><span>El instituto cuenta con mecanismos que permiten dar seguimiento continuo a eventos que puedan afectar la continuidad operativa.</span></div>
                     </div>
                 </div>
             </div>
@@ -927,20 +787,15 @@
             const footer = document.querySelector('.presentation-footer');
             const customControls = document.querySelector('.custom-controls');
             
-            // Hide header, footer, and custom navigation on title slide (Slide 0) and final slide (Slide 12)
+            // Hide header, footer on title slide (Slide 0) and final slide (Slide 12)
             if (slideIndex === 0 || slideIndex === 12) {
                 header.style.opacity = '0';
                 header.style.pointerEvents = 'none';
                 footer.style.opacity = '0';
-                
-                if (slideIndex === 0) {
-                    customControls.style.display = 'flex'; // Keep controls visible to navigate
-                }
             } else {
                 header.style.opacity = '1';
                 header.style.pointerEvents = 'auto';
                 footer.style.opacity = '1';
-                customControls.style.display = 'flex';
             }
         }
     </script>

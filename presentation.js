@@ -1,6 +1,46 @@
 // Interactive JavaScript for the Tesis HTML Presentation
 
 document.addEventListener('DOMContentLoaded', () => {
+
+    // ----------------------------------------------------
+    // 0. SCROLL CONTAINMENT — Prevent Reveal.js from capturing
+    //    wheel events inside scrollable slide containers
+    // ----------------------------------------------------
+    function setupScrollContainment() {
+        document.querySelectorAll('.slide-scroll').forEach(container => {
+            container.addEventListener('wheel', event => {
+                const canScrollDown = container.scrollTop + container.clientHeight < container.scrollHeight;
+                const canScrollUp = container.scrollTop > 0;
+
+                if ((canScrollDown && event.deltaY > 0) || (canScrollUp && event.deltaY < 0)) {
+                    event.stopPropagation();
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchmove', event => {
+                const canScrollDown = container.scrollTop + container.clientHeight < container.scrollHeight;
+                const canScrollUp = container.scrollTop > 0;
+                // Allow touch scroll inside container, stop propagation
+                if (canScrollDown || canScrollUp) {
+                    event.stopPropagation();
+                }
+            }, { passive: true });
+        });
+    }
+
+    // Run after Reveal is ready (slides rendered)
+    if (typeof Reveal !== 'undefined') {
+        Reveal.on('ready', () => {
+            setupScrollContainment();
+        });
+        Reveal.on('slidechanged', () => {
+            // Re-bind on dynamic slides (operationalization tabs change content)
+            setupScrollContainment();
+        });
+    } else {
+        setupScrollContainment();
+    }
+
     // ----------------------------------------------------
     // 1. DATA DEFINITIONS FOR OPERATIONALIZATION TAB
     // ----------------------------------------------------
@@ -132,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "Alcance Censal",
             subtitle: "Sin muestreo, cobertura total",
             icon: "fa-users-line",
-            text: "El alcance es de tipo censal. La población bajo estudio está constituida por la totalidad de los procesos críticos (académicos, administrativos y tecnológicos) del instituto de Tarapoto soportados por sistemas IT. Al abarcar al 100% de la población, no aplica técnicas de muestreo."
+            text: "El alcance es de tipo censal. La población bajo estudio está constituida por la totalidad de los procesos críticos (académicos, administrativos y tecnológicos) del instituto de Tarapoto soportados por sistemas TI. Al abarcar al 100% de la población, no aplica técnicas de muestreo."
         }
     };
 
@@ -244,7 +284,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ----------------------------------------------------
-    // 4. ACCORDION GRID LOGIC (SLIDE 3 - PROBLEMAS Y OBJETIVOS)
+    // 3B. CARD-TABS LOGIC (SLIDE 3 - PROBLEMAS Y OBJETIVOS ESPECÍFICOS)
+    // ----------------------------------------------------
+    const cardTabs = document.querySelectorAll('.card-tab');
+    const specificListScroll = document.getElementById('specific-list-scroll');
+
+    cardTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const panelId = tab.getAttribute('data-panel');
+            if (!panelId) return; // Hipótesis General has no panel
+
+            // Update active state on all card-tabs
+            cardTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Show/hide the corresponding panel
+            document.querySelectorAll('.specific-list-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // Reset scroll to top
+            if (specificListScroll) {
+                specificListScroll.scrollTop = 0;
+            }
+        });
+    });
+
+    // ----------------------------------------------------
+    // 4. ACCORDION GRID LOGIC (compatible, kept for other slides)
     // ----------------------------------------------------
     const accordionHeaders = document.querySelectorAll('.accordion-header');
     accordionHeaders.forEach(header => {
